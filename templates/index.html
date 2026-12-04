@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GroovAI — Music Generation Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">◖</span><span>groov<span class="green">AI</span></span></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-page="home"><span>⌂</span> Overview</button>
+    <button class="nav" data-page="library"><span>▤</span> Your library</button>
+    <button class="nav" data-page="generator"><span>✳</span> AI generator <i>NEW</i></button>
+    <button class="nav" data-page="dataset"><span>▧</span> Dataset manager</button>
+    <button class="nav" data-page="training"><span>⌁</span> Model training</button>
+    <div class="side-label playlist-label">YOUR SPACE</div>
+    <div class="playlist"><span class="playlist-dot"></span> Late night coding</div>
+    <div class="playlist"><span class="playlist-dot dot-2"></span> Focus frequencies</div>
+    <div class="playlist"><span class="playlist-dot dot-3"></span> New experiments</div>
+    <div class="sidebar-bottom"><div class="avatar">DD</div><div><b>Divya's Studio</b><small>Creator workspace</small></div><span class="dots">•••</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="arrows"><button>‹</button><button>›</button></div><div class="top-right"><span class="status-dot"></span><span>Studio mode</span><div class="avatar small">DD</div></div></header>
+    <section class="page active-page" id="home">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR CREATIVE PLAYGROUND</div>
+          <h1>Make something<br><em>sound different.</em></h1>
+          <p>Turn your ideas into melodies. Train your own AI musician and create sounds that are uniquely yours.</p>
+          <button class="primary-btn" data-go="generator">✦ &nbsp; Create a track <span>↗</span></button>
+        </div>
+        <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="equalizer" id="heroBars"></div><div class="art-note">♪</div><div class="art-caption">SOUND<br><b>WITHOUT LIMITS</b></div></div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Studio at a glance</h2></div><span class="subtle">Everything in one place</span></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">▧</div><span>Dataset files</span><strong id="datasetCount">0</strong><small> MIDI files uploaded</small></div>
+        <div class="stat-card"><div class="stat-icon">✳</div><span>AI model</span><strong id="modelStatus">Not trained</strong><small> Train to unlock generation</small></div>
+        <div class="stat-card"><div class="stat-icon">♫</div><span>Generated tracks</span><strong id="generatedCount">0</strong><small> Your original creations</small></div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">GET STARTED</div><h2>Build your sound</h2></div></div>
+      <div class="feature-grid">
+        <button class="feature-card" data-go="dataset"><div class="feature-emoji">🎹</div><b>01 / Add your MIDI</b><p>Bring your favourite musical ideas into the studio.</p><span>Manage dataset ↗</span></button>
+        <button class="feature-card" data-go="training"><div class="feature-emoji">🧠</div><b>02 / Train your AI</b><p>Teach your model how notes and musical patterns work.</p><span>Open AI lab ↗</span></button>
+        <button class="feature-card" data-go="generator"><div class="feature-emoji">✨</div><b>03 / Create music</b><p>Generate a fresh melody and make it your own.</p><span>Start creating ↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="dataset">
+      <div class="page-heading"><div class="eyebrow">YOUR SOUND LIBRARY</div><h1>Dataset <em>manager</em></h1><p>Upload MIDI files to build the musical vocabulary for your AI.</p></div>
+      <div class="upload-panel"><div class="upload-symbol">⇧</div><h2>Drop your MIDI files here</h2><p>or choose files from your computer · .mid / .midi · max 50 MB each</p><input id="midiFiles" type="file" accept=".mid,.midi" multiple hidden><button class="primary-btn" id="chooseFiles">Choose MIDI files</button><div id="uploadMessage" class="message"></div></div>
+      <div class="section-head"><div><div class="eyebrow">COLLECTION</div><h2>Dataset status</h2></div><span class="subtle" id="datasetLabel">0 files</span></div>
+      <div class="info-panel"><span class="big-icon">♫</span><div><b>Your MIDI collection</b><p>Files are stored locally in the project's uploads folder. Upload a varied set of MIDI pieces for better training.</p></div></div>
+    </section>
+
+    <section class="page" id="training">
+      <div class="page-heading"><div class="eyebrow">THE AI LAB</div><h1>Teach it to <em>create.</em></h1><p>Train an LSTM neural network to learn note patterns from your MIDI collection.</p></div>
+      <div class="training-layout"><div class="panel training-panel"><div class="panel-top"><span class="pill">MODEL CONFIGURATION</span><span class="live-label">● LOCAL TRAINING</span></div><h2>Sequence learner <span class="model-tag">LSTM</span></h2><p class="muted">Your model learns musical sequences and predicts the next note or chord.</p><div class="model-visual"><div class="node-row"><span>♫</span><i></i><span>♫</span><i></i><span>♪</span><i></i><span>✳</span></div><small>INPUT SEQUENCE → LSTM LAYERS → NEXT NOTE</small></div><div class="config-row"><div><b>Training epochs</b><small>Number of learning cycles</small></div><strong>20</strong></div><div class="config-row"><div><b>Architecture</b><small>Stacked recurrent neural network</small></div><strong>128 × 2</strong></div><button class="primary-btn full" id="trainBtn">▶ &nbsp; Train my model</button><div id="trainMessage" class="message"></div></div>
+      <div class="panel side-tip"><div class="tip-icon">✦</div><h3>A little training wisdom</h3><p>Start with 10–30 MIDI files that have clear melodies. Try combining classical and jazz pieces to give your model a richer musical vocabulary.</p><div class="tip-line"></div><b>Training checklist</b><ul><li>Upload MIDI files</li><li>Check file quality</li><li>Train your LSTM model</li><li>Generate your first track</li></ul></div></div>
+    </section>
+
+    <section class="page" id="generator">
+      <div class="page-heading"><div class="eyebrow">THE CREATION ROOM</div><h1>Your next favourite <em>sound.</em></h1><p>Set the mood. Your AI musician will take it from there.</p></div>
+      <div class="generator-layout"><div class="panel generator-panel"><div class="panel-top"><span class="pill">GENERATE A NEW TRACK</span><span class="live-label">✦ AI POWERED</span></div><label>Give your track a name</label><input id="trackName" class="text-input" value="Green Dream" maxlength="40"><label>Choose your mood</label><div class="genre-grid"><button class="genre selected" data-genre="Ambient">☁️ <span>Ambient</span></button><button class="genre" data-genre="Classical">🎻 <span>Classical</span></button><button class="genre" data-genre="Jazz">🎷 <span>Jazz</span></button><button class="genre" data-genre="Experimental">🌀 <span>Experimental</span></button></div><div class="slider-head"><label>Tempo</label><b><span id="tempoValue">110</span> BPM</b></div><input id="tempo" type="range" min="50" max="200" value="110"><div class="slider-head"><label>Sequence length</label><b><span id="lengthValue">64</span> notes</b></div><input id="length" type="range" min="16" max="256" step="16" value="64"><button class="primary-btn full generate-btn" id="generateBtn">✦ &nbsp; Generate my music</button><div id="generateMessage" class="message"></div></div>
+      <div class="panel preview-panel"><div class="eyebrow">YOUR SOUND, YOUR STORY</div><div class="record"><div class="record-inner"><span>G</span></div><div class="record-center"></div></div><h2 id="previewName">Green Dream</h2><p id="previewGenre">Ambient · AI generated</p><div class="waveform" id="waveform"></div><div class="preview-note">Your generated MIDI will appear here</div><a id="downloadLink" class="download-link hidden">↓ &nbsp; Download MIDI</a></div></div>
+    </section>
+    <section class="page" id="library"><div class="page-heading"><div class="eyebrow">ALL YOUR CREATIONS</div><h1>Your <em>library.</em></h1><p>A home for the sounds you make.</p></div><div class="info-panel"><span class="big-icon">♫</span><div><b>Your generated tracks</b><p>Tracks you create will be available to download from the AI generator. Keep exploring and building your collection.</p><button class="text-action" data-go="generator">Create your first track ↗</button></div></div></section>
+    <footer>Made for curious minds and restless ears. <span>groovAI © 2025</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

@@ -1,0 +1,6 @@
+Flask>=3.0
+music21>=9.1
+numpy>=1.26
+scikit-learn>=1.4
+tensorflow>=2.15
+gunicorn>=22.0
